@@ -1,0 +1,265 @@
+.scene,
+.land {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.scene {
+  overflow: hidden;
+  background: #0c1536;
+}
+.scene:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 55%, #04082155),
+    linear-gradient(transparent 83%, #05091eaa);
+}
+.float,
+.launch {
+  position: absolute;
+  translate: -50% -50%;
+  animation: sway 6s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 6px #ff92248c) drop-shadow(0 0 20px #ff561a99);
+}
+.float:before,
+.launch:before {
+  content: "";
+  position: absolute;
+  inset: -68%;
+  background: radial-gradient(ellipse, #ff741c65, transparent 65%);
+  z-index: -1;
+}
+.launch {
+  top: 95%;
+  width: clamp(60px, 7vw, 110px);
+  animation: rise 5s ease-out both;
+  z-index: 2;
+}
+.moon {
+  position: absolute;
+  top: 15%;
+  left: 81%;
+  width: clamp(38px, 4vw, 74px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset 0.85em -0.35em #fff1bd;
+  rotate: -22deg;
+  filter: drop-shadow(0 0 14px #ffdb89);
+}
+.sheen {
+  animation: shimmer 3s linear infinite alternate;
+}
+@keyframes shimmer {
+  to {
+    opacity: 0.55;
+    transform: translateX(5px);
+  }
+}
+@keyframes sway {
+  to {
+    transform: translate(5%, 9%) rotate(8deg);
+  }
+}
+@keyframes rise {
+  0% {
+    opacity: 0;
+    scale: 0.4;
+  }
+  12% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(25vw, -110vh) rotate(15deg) scale(0.45);
+  }
+}
+@media (max-aspect-ratio: 1) {
+  .land {
+    width: 116%;
+    left: -8%;
+  }
+  .float {
+    scale: 1.65;
+  }
+  .float:nth-of-type(2) {
+    left: 10% !important;
+    top: 24% !important;
+  }
+  .float:nth-of-type(3),
+  .float:nth-of-type(6),
+  .float:nth-of-type(9),
+  .float:nth-of-type(10),
+  .float:nth-of-type(16) {
+    display: none;
+  }
+  .float:nth-of-type(7) {
+    top: 60% !important;
+    left: 90% !important;
+  }
+  .moon {
+    top: 13%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .launch {
+    animation: none;
+    top: 81%;
+  }
+}
+.sealed,
+.diya {
+  position: absolute;
+  translate: -50% -50%;
+  animation: sway 5s ease-in-out infinite alternate;
+}
+.sealed {
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--glow) 65%, transparent))
+    drop-shadow(0 0 24px color-mix(in srgb, var(--glow) 70%, transparent));
+}
+.sealed:before,
+.diya:before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--glow, #ff9400) 32%, transparent),
+    transparent
+  );
+}
+.diya {
+  animation-name: bob;
+}
+.flame {
+  filter: drop-shadow(0 0 8px #ffb300) drop-shadow(0 0 15px #ff6400);
+  animation: flicker 1.2s infinite alternate ease-in-out;
+  transform-origin: 50% 50%;
+}
+@keyframes flicker {
+  to {
+    transform: skewX(6deg) scaleY(0.9);
+  }
+}
+@keyframes bob {
+  to {
+    transform: translate(7%, 5%);
+  }
+}
+@media (max-width: 800px) {
+  .sealed {
+    left: var(--mx) !important;
+    top: var(--my) !important;
+    width: var(--mw) !important;
+  }
+  .diya {
+    scale: 1.7;
+  }
+  .diya:nth-last-child(2),
+  .diya:last-child {
+    display: none;
+  }
+}
+.scene {
+  z-index: -1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene * {
+    animation: none !important;
+  }
+}
+.haze {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 42% 34%, #5e56ff38, transparent 53%),
+    radial-gradient(ellipse at 80% 53%, #ff68882a, transparent 40%);
+  animation: skyshift 10s ease-in-out infinite alternate;
+}
+.home .moon {
+  left: 53%;
+  top: 24%;
+  scale: 0.7;
+}
+.home .float {
+  animation: drifting 7s ease-in-out infinite alternate;
+  scale: 1;
+}
+.comet,
+.spark {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.comet {
+  height: 2px;
+  width: 145px;
+  rotate: -26deg;
+  background: linear-gradient(90deg, #fff1bc, transparent);
+  animation: shoot 10s infinite linear;
+  opacity: 0;
+}
+.spark {
+  height: 3px;
+  width: 3px;
+  background: #ffd995;
+  border-radius: 50%;
+  box-shadow: 0 0 6px 2px #ffae49;
+  animation: drift 9s ease-in infinite;
+}
+@keyframes drifting {
+  from {
+    transform: translate(-10%, 20%) rotate(5deg);
+  }
+  to {
+    transform: translate(15%, -35%) rotate(-9deg);
+  }
+}
+@keyframes drift {
+  0% {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  38% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(40px, -155px) scale(0.45);
+  }
+}
+@keyframes skyshift {
+  to {
+    transform: translateX(-20%) scale(1.4);
+    opacity: 0.35;
+  }
+}
+@keyframes shoot {
+  0%,
+  15%,
+  100% {
+    opacity: 0;
+  }
+  3% {
+    opacity: 0.9;
+  }
+  15%,
+  100% {
+    transform: translateX(-48vw);
+  }
+}
+@media (max-width: 850px) {
+  .home .float {
+    visibility: hidden;
+  }
+  .home .moon {
+    left: 85%;
+    top: 12%;
+  }
+  .home .diya {
+    visibility: hidden;
+  }
+}

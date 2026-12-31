@@ -1,0 +1,261 @@
+.inbox {
+  flex: 1;
+  --night: 0.46;
+  text-align: center;
+  min-height: 570px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.intro {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(28px, 6vh, 100px);
+  text-shadow: 0 2px 18px #111235;
+}
+.intro h1 {
+  font:
+    clamp(38px, min(6vw, 9vh), 94px)/1.1 Gloock,
+    serif;
+  letter-spacing: -0.03em;
+}
+.intro em {
+  color: #ffc159;
+  font-style: normal;
+}
+.intro p {
+  font-size: clamp(16px, 1.4vw, 22px);
+  margin-top: 14px;
+}
+.intro nav,
+.intro nav :is(a, button),
+.pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.intro nav {
+  margin: 24px auto 0;
+  border: 1px solid #ffd3974d;
+  background: #131537a8;
+  padding: 4px;
+  border-radius: 36px;
+  gap: 0;
+  font-weight: 550;
+  font-size: 14px;
+  width: fit-content;
+}
+.intro nav :is(a, button) {
+  padding: 10px 14px;
+  border-radius: 26px;
+}
+.intro nav svg {
+  width: 17px;
+  height: 17px;
+  color: #ffca76;
+}
+.intro nav :is(a, button):hover,
+.pages button:hover {
+  background: #ffd39726;
+}
+.shore {
+  position: absolute;
+  top: 75%;
+  width: min(92%, 970px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(9px, 4vw, 65px);
+}
+.shore button {
+  width: clamp(46px, min(12vw, 14vh), 125px);
+  position: relative;
+  translate: 0 -76%;
+  filter: drop-shadow(0 0 19px #ffb03945);
+}
+.shore button:nth-child(even) {
+  top: -4vh;
+  scale: 0.86;
+}
+.shore button:disabled {
+  cursor: default;
+}
+.shore button span {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  top: 105%;
+  display: grid;
+  place-items: center;
+  background: #141131d9;
+  color: #ffe0a7;
+  font-weight: 650;
+  font-size: 13px;
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid #ffdfa85e;
+  border-radius: 22px;
+  padding: 0 7px;
+}
+.lamp {
+  animation: bob 3s ease-in-out infinite alternate;
+  transition:
+    scale 0.25s,
+    filter 0.3s;
+}
+.shore button:nth-child(even) .lamp {
+  animation-delay: -2s;
+}
+.shore button:enabled:hover .lamp,
+.shore button:focus-visible .lamp {
+  scale: 1.14;
+  filter: drop-shadow(0 0 20px #ffcb61a6);
+}
+.mirror {
+  position: absolute;
+  top: 88%;
+  width: 100%;
+  transform: scaleY(-0.6);
+  transform-origin: center 31%;
+  filter: blur(3px);
+  opacity: 0.54;
+  mask-image:
+    linear-gradient(transparent, #000), repeating-linear-gradient(black 0 4px, transparent 5px 8px);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+.shore button:before {
+  content: "";
+  position: absolute;
+  inset: 86% -19% 4%;
+  border: 1px solid #ffd79991;
+  border-radius: 50%;
+  box-shadow:
+    0 0 9px #ffcb6180,
+    inset 0 0 14px #ffa11699;
+}
+.pages {
+  position: absolute;
+  bottom: 2%;
+  background: #101133d6;
+  border-radius: 32px;
+  font-size: 14px;
+}
+.pages button {
+  padding: 10px;
+  border-radius: 50%;
+}
+.pages button:disabled {
+  opacity: 0.4;
+}
+.fireworks,
+.reflection {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fireworks svg {
+  position: absolute;
+  translate: -50% -50%;
+  width: clamp(130px, 22vw, 370px);
+  animation: burst 5.5s infinite;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+.reflection {
+  top: 71%;
+  mask-image: linear-gradient(black, transparent);
+  filter: blur(2px);
+  opacity: 0.6;
+}
+.reflection .fireworks {
+  transform: scaleY(-0.45);
+  height: 345%;
+  top: 0;
+  transform-origin: center 0;
+  translate: 0 33%;
+}
+@keyframes burst {
+  0% {
+    opacity: 0;
+    scale: 0.03;
+  }
+  4% {
+    opacity: 1;
+  }
+  16% {
+    scale: 0.76;
+    opacity: 1;
+  }
+  42%,
+  100% {
+    scale: 1.1;
+    opacity: 0;
+    translate: -50% -36%;
+  }
+}
+@keyframes bob {
+  to {
+    transform: translateY(-6%) rotate(3deg);
+  }
+}
+@media (max-width: 600px) {
+  .intro nav :is(a, button) {
+    font-size: 12px;
+    gap: 4px;
+    padding: 12px 7px;
+  }
+  .shore {
+    width: 96%;
+    gap: 2vw;
+  }
+  .shore button {
+    width: 16vw;
+  }
+  .shore button:nth-child(even) {
+    top: -7vh;
+  }
+  .fireworks svg {
+    opacity: 0.55;
+  }
+  .intro nav {
+    margin-top: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fireworks svg {
+    animation: none;
+    opacity: 0.42;
+  }
+  .lamp {
+    animation: none;
+  }
+}
+.riverNav {
+  position: absolute;
+  z-index: 10;
+  right: 4%;
+  bottom: 4%;
+  display: flex;
+  align-items: center;
+  border-radius: 22px;
+  background: #100e2ad9;
+  border: 1px solid #ffdc8f55;
+}
+.riverNav > * {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px;
+  color: #ffdc8f;
+  font-size: 14px;
+}
+@media (max-width: 730px) {
+  .riverNav {
+    bottom: 2%;
+    right: 50%;
+    transform: translateX(50%);
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,238 @@
+.card {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 4/5;
+  width: 100%;
+  container-type: inline-size;
+  border-radius: 5%;
+  overflow: hidden;
+  color: #fff7e2;
+  text-align: center;
+  box-shadow: inset 0 0 0 1px #fff2ad66;
+}
+.Midnight {
+  background: radial-gradient(circle at 50% 48%, #5769b6, #1a3066 52%, #08153b);
+}
+.Fireworks {
+  background: linear-gradient(#271547, #904399 57%, #381743 78%);
+}
+.Sunrise {
+  background: linear-gradient(#c7556d, #ff9876 32%, #ffdb93 65%);
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.buddy {
+  position: absolute;
+  width: 47%;
+  top: 30%;
+  left: 26.5%;
+  filter: drop-shadow(0 4px 7px #23143670);
+}
+.caption {
+  position: absolute;
+  bottom: 7.4%;
+  width: 83%;
+  left: 8.5%;
+  font:
+    600 4.6cqw/1.24 "Figtree Variable",
+    sans-serif;
+  text-shadow: 0 2px 5px #20133685;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
+.caption div {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.caption strong {
+  display: block;
+  color: #ffdc86;
+  font:
+    400 6.4cqw/1.2 Caveat,
+    cursive;
+  margin-top: 1.6cqw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.Kolam {
+  background: radial-gradient(#dc6546, #943824 60%, #501424);
+}
+.Deepam {
+  background: radial-gradient(ellipse at 50% 62%, #e15420, #7f1328 45%, #280c33);
+}
+.Lotus {
+  background: linear-gradient(#21265a, #25798b 55%, #172252 74%);
+}
+.Aurora {
+  background: linear-gradient(#06132e, #026675 51%, #101b3e 74%);
+}
+.Marina {
+  background: linear-gradient(#114276, #ff967c 38%, #ffdc80);
+}
+.Moonlight {
+  background: linear-gradient(#110f3c, #856eb9 58%, #241331);
+}
+.Confetti {
+  background: linear-gradient(145deg, #401a7b, #2254ad 49%, #211349);
+}
+.Jasmine {
+  background: radial-gradient(ellipse at 50% 40%, #398364, #06463b 65%, #112829);
+}
+.Skyline {
+  background: linear-gradient(#4b275e, #ff8574 45%, #ffd576);
+}
+.Sakura {
+  background: linear-gradient(#802d68, #f3acc3 48%, #66274d 76%);
+}
+.Peacock {
+  background: linear-gradient(#161344, #1e5392 42%, #132748 76%);
+}
+.Snowfall {
+  background: linear-gradient(#174476, #99d8fb 58%, #224570 71%);
+}
+.Starlight {
+  background: radial-gradient(#59458f, #271548 62%, #120c29);
+}
+.Kites {
+  background: linear-gradient(#1265ab, #58bbe1 44%, #194276 75%);
+}
+.Hearts {
+  background: radial-gradient(#ff7490, #a91a46 58%, #6b1539);
+}
+.Disco {
+  background: linear-gradient(#330050, #711c81 53%, #210c38);
+}
+.Balloons {
+  background: linear-gradient(#91366a, #fdad58 52%, #6c2437 75%);
+}
+.fall {
+  position: absolute;
+  pointer-events: none;
+  width: 2%;
+  aspect-ratio: 1;
+  box-shadow: 0 0 8px gold;
+  animation: drift 6s linear infinite;
+}
+@keyframes drift {
+  from {
+    top: -5%;
+  }
+  to {
+    top: 105%;
+    transform: translateX(4cqw) rotate(270deg);
+  }
+}
+.book {
+  perspective: 1050px;
+  touch-action: pan-y;
+}
+.book nav {
+  margin: 12px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 32px;
+  background: #201938;
+  color: #ffdfa3;
+  font:
+    600 14px "Figtree Variable",
+    sans-serif;
+  padding: 4px;
+}
+.book nav button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  background: #ffce76;
+  color: #291737;
+  border-radius: 50%;
+  margin: 0;
+}
+.book nav button:disabled {
+  opacity: 0.35;
+}
+.flip,
+.back {
+  animation: turn 0.55s cubic-bezier(0.17, 0.72, 0.3, 1);
+  transform-origin: left;
+}
+.back {
+  transform-origin: right;
+  animation-name: backward;
+}
+@keyframes turn {
+  from {
+    transform: rotateY(-90deg);
+    filter: brightness(0.52);
+  }
+}
+@keyframes backward {
+  from {
+    transform: rotateY(90deg);
+    filter: brightness(0.52);
+  }
+}
+.leaf {
+  position: absolute;
+  inset: 4%;
+  border: 1px solid #ffde8e88;
+  box-shadow:
+    0 0 0 5cqw #11092342,
+    inset 4cqw 0 8cqw #12092133;
+  border-radius: 3%;
+  background: #100c2e77;
+  display: grid;
+  align-content: center;
+  padding: 6%;
+  text-align: left;
+}
+.leaf p {
+  font:
+    500 5cqw/1.45 "Figtree Variable",
+    sans-serif;
+  color: #fffaf0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 92cqw;
+  overflow: auto;
+  margin: 0;
+  text-shadow: 0 1px 3px #2e1835;
+}
+.leaf small {
+  position: absolute;
+  bottom: 4%;
+  width: 100%;
+  text-align: center;
+  color: #ffe5b0;
+  font-size: 3.5cqw;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fall,
+  .flip,
+  .back {
+    animation: none;
+  }
+}
+.card {
+  box-shadow:
+    inset 0 0 0 1px #fff2ad66,
+    0 18px 40px #0a052455;
+}
+.card:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(125deg, #ffffff2e, transparent 32%, transparent 70%, #ffffff12);
+  mix-blend-mode: soft-light;
+}
