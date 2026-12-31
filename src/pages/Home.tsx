@@ -7,7 +7,7 @@ import { Link } from "react-router";
 import StylePicker from "../components/StylePicker";
 import Greeting, { designs } from "../components/Greeting";
 import style from "./Home.module.css";
-import { ArrowRight, Eye, PenLine, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, PenLine, ChevronLeft, ChevronRight } from "lucide-react";
 import { Lotus } from "../components/Lake";
 import { useShell } from "../app/Shell";
 import { pagePath } from "../app/loaders";
@@ -46,10 +46,6 @@ export default function Home() {
                 <ArrowRight size={18} />
               </Link>
             </div>
-            <Link className={style.peek} to="/preview">
-              <Eye size={18} />
-              Preview the river journey <ArrowRight size={16} />
-            </Link>
           </div>
           <div className={style.gallery} aria-label="New Year card designs">
             <div className={style.deck}>
@@ -138,8 +134,8 @@ const chapters = [
     "Discover",
     "Follow the lights",
     "Sail from Marina at sunset to a midnight celebration. Each light holds a wish.",
-    "Explore the river",
-    "/preview",
+    "Open my inbox",
+    "/inbox",
   ],
   [
     "Remember",
@@ -192,10 +188,22 @@ function Chapter({ step, index, art }: { step: string[]; index: number; art: num
         <Link
           className={css.cta}
           to={
-            index === 3 && owner ? "/jar" : step[4] === "/cards" ? `/cards?style=${art}` : step[4]
+            index === 2
+              ? owner
+                ? "/inbox"
+                : "/register"
+              : index === 3 && owner
+                ? "/jar"
+                : step[4] === "/cards"
+                  ? `/cards?style=${art}`
+                  : step[4]
           }
         >
-          {index === 3 && owner ? "My memory jar" : step[3]}
+          {index === 2 && !owner
+            ? "Create my page"
+            : index === 3 && owner
+              ? "My memory jar"
+              : step[3]}
           <ArrowRight size={18} />
         </Link>
       </div>

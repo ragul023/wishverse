@@ -20,7 +20,7 @@ import {
   UserRound,
   type LucideIcon,
 } from "lucide-react";
-import { credentials, registration, mockMode, type Registration, type Credentials } from "../api";
+import { credentials, registration, type Registration, type Credentials } from "../api";
 import { pagePath, returnPath, type authAction } from "../app/loaders";
 import { useShell } from "../app/Shell";
 import { Lotus } from "../components/Lake";
@@ -211,21 +211,6 @@ export default function Auth() {
           {signup ? "Log in" : "Create your page"}
         </Link>
       </p>
-      {mockMode && !signup && (
-        <button
-          type="button"
-          className={`${shell.textLink} mt-4`}
-          onClick={() =>
-            void submit(
-              { email: "reveal@example.test", password: "wish-demo" },
-              { method: "post", action: "/login?next=/inbox" },
-            )
-          }
-        >
-          Try the reveal demo
-        </button>
-      )}
-      {mockMode && <p className={css.note}>Use test details only. This demo resets on refresh.</p>}
     </section>
   );
 }

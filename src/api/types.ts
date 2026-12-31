@@ -134,6 +134,8 @@ export interface Profile extends Owner {
   revealAt: string;
   count: number;
   lanterns: Lantern[];
+  publicKey?: string;
+  isPrivate?: boolean;
 }
 export type RiverLight = Lantern & {
   float?: Artwork["float"];
@@ -145,6 +147,7 @@ export interface Inbox {
   revealAt: string;
   count: number;
   lanterns: RiverLight[];
+  unlocked?: boolean;
 }
 export interface OpenWish extends Lantern, Pick<WishInput, "message" | "clue" | "category"> {
   attempts?: number;
@@ -158,8 +161,15 @@ export interface OpenWish extends Lantern, Pick<WishInput, "message" | "clue" | 
   reply?: string;
 }
 export type Update = Partial<Pick<OpenWish, "favourite" | "hidden" | "reaction" | "reply">>;
+export interface KeyBundle {
+  publicKey: string;
+  wrappedPrivateKey: string;
+  keySalt: string;
+  keyIv: string;
+  recoveryWrappedKey?: string | null;
+}
 export interface WishApi {
-  register(input: Registration): Promise<Owner>;
+  register(input: Registration): Promise<Owner & { recoveryKey?: string }>;
   login(input: Credentials): Promise<Owner>;
   logout(): Promise<void>;
   session(): Promise<Owner | null>;
@@ -171,5 +181,5 @@ export interface WishApi {
   update(id: string, changes: Update): Promise<OpenWish>;
   favourites(): Promise<OpenWish[]>;
   remove(id: string): Promise<void>;
-  report(id: string, reason: string): Promise<void>;
+  report(id: string, reason: string, attachedPlaintext?: string | null): Promise<void>;
 }

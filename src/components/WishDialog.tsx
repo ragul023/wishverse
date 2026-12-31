@@ -195,6 +195,7 @@ function Letter({
   close: () => void;
 }) {
   const [mode, change] = useState("");
+  const [shareCopy, setShareCopy] = useState(false);
   const [busy, wait] = useState(false);
   const [status, say] = useState("");
   const [attempts, attempt] = useState(w.attempts ?? 0);
@@ -260,7 +261,11 @@ function Letter({
     }
     if (mode === "Report")
       void run(async () => {
-        await api.report(w.id, text);
+        const attached = shareCopy
+          ? `Message: ${w.message}${w.name ? `\nSender: ${w.name}` : ""}`
+          : null;
+        await api.report(w.id, text, attached);
+        setShareCopy(false);
         change("");
         say("Report submitted.");
       });
@@ -443,6 +448,7 @@ function Letter({
               <p>Permanently delete this wish?</p>
             ) : (
               <textarea
+                name="text"
                 aria-label={mode}
                 placeholder={
                   mode === "Reply" ? "Write a reply…" : "Why are you reporting this wish?"
@@ -450,6 +456,18 @@ function Letter({
                 defaultValue={mode === "Reply" ? w.reply : ""}
                 required
               />
+            )}
+            {mode === "Report" && (
+              <label style={{ display: "flex", gap: 8, alignItems: "flex-start", fontSize: "0.88rem" }}>
+                <input
+                  type="checkbox"
+                  checked={shareCopy}
+                  onChange={(e) => setShareCopy(e.target.checked)}
+                />
+                <span>
+                  I confirm I want to attach a decrypted copy of this wish so admins can review it.
+                </span>
+              </label>
             )}
             <button
               type="button"

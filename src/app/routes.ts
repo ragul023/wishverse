@@ -6,16 +6,20 @@ import Auth from "../pages/Auth";
 
 export const routes: RouteObject[] = [
   {
+    path: "admin/login",
+    lazy: async () => ({ Component: (await import("../pages/AdminLogin")).default }),
+  },
+  {
+    path: "admin",
+    lazy: async () => ({ Component: (await import("../pages/AdminDashboard")).default }),
+  },
+  {
     Component: Shell,
     ErrorBoundary: RouteError,
     HydrateFallback: Loading,
     loader: sessionLoader,
     children: [
       { index: true, Component: Home },
-      {
-        path: "preview",
-        lazy: async () => ({ Component: (await import("../pages/River")).default }),
-      },
       {
         path: "cards",
         lazy: async () => ({ Component: (await import("../pages/CardStudio")).default }),

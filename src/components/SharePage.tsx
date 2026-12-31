@@ -1,7 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { Check, Link2, MessageCircle, QrCode, Share2, X } from "lucide-react";
-import { mockMode } from "../api";
 import { pagePath } from "../app/loaders";
 import shell from "../app/Shell.module.css";
 import css from "./SharePage.module.css";
@@ -107,12 +106,6 @@ export default function usePageSharing(username: string, name: string, mine: boo
           <MessageCircle size={20} />
           Share on WhatsApp
         </a>
-        {mockMode && (
-          <p className={css.note}>
-            Demo mode: personal links work in this browser while the original tab stays open.
-            Sharing across devices needs the connected API.
-          </p>
-        )}
       </dialog>
     </>
   );

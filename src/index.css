@@ -7,6 +7,14 @@
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 198, 102, 0.35) rgba(16, 26, 56, 0.6);
+  }
+
+  ::selection {
+    background: rgba(255, 186, 66, 0.35);
+    color: #fff8ea;
   }
 
   :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {

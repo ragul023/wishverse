@@ -89,3 +89,53 @@ Lantern contains only opaque id, colour and shape. Load inbox metadata before re
 The first sample in `/preview` demonstrates page turning. The greeting is still one `message` (500 characters maximum). Longer notes use an illustrated cover and background-only text pages. The optional artwork fields for mood, effects, brushes, seal, floating object, stickers, compressed collage photos, music, award and memory challenge are defined in `src/api/types.ts`. Mock delivery supports them; no backend changes are included. Guest profiles never list card contents. When guessing, signature strokes are also withheld until identification in the mock.
 
 Studio drafts (including photos), world preferences, name filters and time capsules use this browser's local storage. They are not encrypted, synced or secure access controls. Clear them on shared devices. Recap statistics and PNG downloads cover cards opened in this visit; separate voice and photo attachments are excluded. Photos placed directly on a card are part of its design.
+
+## Production Backend — Encrypted Wish Format (E2EE)
+
+When `VITE_USE_MOCK=false`, `src/api/http.ts` talks to the Express + PostgreSQL backend in `server/` using end-to-end encryption (Web Crypto API).
+
+### Client-side crypto modules
+
+- `src/crypto/keys.js` — ECDH P-256 key generation, PBKDF2-SHA256 (600,000 iterations) + AES-256-GCM private-key wrapping/unwrapping, and memory-only key storage.
+- `src/crypto/recovery.js` — One-time recovery key wrapping/unwrapping.
+- `src/crypto/seal.js` — Ephemeral ECDH + HKDF-SHA256 (`info = "WishVerse-2027-E2EE"`) + AES-256-GCM encryption/decryption for card JSON and media attachments.
+
+### Encrypted wish upload (`POST /api/profiles/:username/wishes`)
+
+Multipart form fields:
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `senderName` | string | Plaintext (1–80 chars), visible to admins; withheld from recipient while clue is unresolved |
+| `clue` | string (optional) | Plaintext clue (max 240 chars) |
+| `colour` | enum | `amber`, `rose`, `jade`, `violet` |
+| `shape` | enum | `round`, `sky`, `diamond` |
+| `floatType` | enum (optional) | `Lantern`, `Bottle`, `Paper boat`, `Lotus`, `Butterfly`, `Gift`, `Star`, `Balloon`, `Drawing` |
+| `seal` | enum (optional) | `Ruby`, `Gold`, `Jade` |
+| `ciphertext` | base64 string | AES-256-GCM encrypted `{ message, category, card }` (max 500 KB raw) |
+| `iv` | base64 string | 12-byte GCM IV |
+| `ephemeralPublicKey` | JSON string | Sender's ephemeral ECDH P-256 public JWK |
+| `photo` / `photoIv` | file / base64 (optional) | Encrypted JPEG/PNG bytes (max 5 MB) and its 12-byte IV |
+| `voice` / `voiceIv` / `seconds` | file / base64 / number (optional) | Encrypted audio bytes (max 5 MB), IV, and duration (≤60 s) |
+
+### Additional production endpoints
+
+| Method | Path | Description |
+| --- | --- | --- |
+| POST | `/api/account/password` | Re-wraps the existing private key under a new password (no wish re-encryption) |
+| PATCH | `/api/account/settings` | Updates `isPrivate` and `blockedSenders` |
+| GET | `/api/wishes/:id` | Owner after reveal → encrypted wish envelope (`ciphertext`, `iv`, `ephemeralPublicKey`, `media[]`) |
+| GET | `/api/wishes/:id/media/:mediaId` | Owner after reveal → raw encrypted bytes (`application/octet-stream`) |
+| GET | `/api/admin/csrf` | Returns CSRF token for admin mutations |
+| POST | `/api/admin/login` | Argon2id password + TOTP login (5 attempts / 15 min / IP) |
+| POST | `/api/admin/logout` | Destroys admin session (CSRF required) |
+| GET | `/api/admin/me` | Current admin session and CSRF token |
+| GET | `/api/admin/stats` | Aggregate counts only |
+| GET | `/api/admin/users` | User metadata only |
+| POST | `/api/admin/users/:id/suspend` | Suspend user (CSRF required) |
+| POST | `/api/admin/users/:id/restore` | Restore user (CSRF required) |
+| GET | `/api/admin/wishes` | Wish metadata only (never selects ciphertext) |
+| DELETE | `/api/admin/wishes/:id` | Delete wish and encrypted media files (CSRF required) |
+| GET | `/api/admin/reports` | Reports plus optional user-attached `attachedPlaintext` |
+| POST | `/api/admin/reports/:id/resolve` | Mark report `resolved` or `dismissed` (CSRF required) |
+| GET | `/api/admin/audit` | Recent admin audit log entries |

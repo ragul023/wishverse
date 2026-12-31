@@ -24,7 +24,19 @@
   place-items: center;
   border: 1px solid #fff1d666;
   border-radius: 50%;
-  background: #141530;
+  background: #141530d9;
+  backdrop-filter: blur(10px);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+.close:hover {
+  background: #2b2149ee;
+  border-color: #ffd082bb;
+  color: #ffd27f;
+  transform: rotate(90deg);
 }
 .wrap {
   padding-top: 22px;
@@ -180,9 +192,11 @@
 .paper {
   position: relative;
   color: #442541;
-  border-radius: 10px;
-  background: linear-gradient(172deg, #fff4de 30%, #ffe3b4 49.8%, #f4d6a9 50%, #fff1d6 54%);
-  box-shadow: inset 0 0 30px #c8824333;
+  border-radius: 12px;
+  background: linear-gradient(172deg, #fff6e4 30%, #ffe3b4 49.8%, #f4d6a9 50%, #fff2d9 54%);
+  box-shadow:
+    inset 0 0 30px #c8824333,
+    0 24px 64px #06031899;
   padding: 30px clamp(22px, 5vw, 40px);
   overflow-wrap: anywhere;
   animation: unfold 0.7s cubic-bezier(0.2, 0.75, 0.2, 1) both;
@@ -241,6 +255,10 @@
   font-weight: 600;
   color: #792b3c;
   font-size: 14px;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
 }
 .paper button:disabled {
   opacity: 0.55;
@@ -278,11 +296,22 @@
 .paper textarea {
   padding: 9px 12px;
   border-radius: 12px;
-  background: #ffffff80;
+  background: #ffffff99;
   border: 1px solid #a7785d;
   min-width: 0;
   width: 100%;
   font-size: 16px;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+.paper input:focus,
+.paper textarea:focus {
+  outline: none;
+  border-color: #982e40;
+  background: #fffdf8;
+  box-shadow: 0 0 0 3px #982e4022;
 }
 .paper input {
   width: 55%;
@@ -334,12 +363,24 @@
   animation: unfold 0.65s ease-out;
 }
 .sample > button {
-  background: #ffc061;
+  background: linear-gradient(120deg, #ffe08a, #ffb23e 55%, #ff935e);
   color: #271330;
-  padding: 12px 24px;
+  padding: 12px 26px;
   border-radius: 30px;
   font-weight: 650;
   margin-top: 18px;
+  box-shadow:
+    0 8px 24px #ff9f363d,
+    inset 0 1px 1px #fff7d4;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.sample > button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 30px #ff9f365c,
+    inset 0 1px 1px #fff7d4;
 }
 .envelope[data-seal="Gold"] .seal {
   filter: hue-rotate(52deg) brightness(1.35);

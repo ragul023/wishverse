@@ -11,6 +11,7 @@ import {
   useRevalidator,
   useRouteError,
   useMatch,
+  useNavigate,
   useRouteLoaderData,
 } from "react-router";
 import {
@@ -100,7 +101,6 @@ export default function Shell() {
   const owner = useLoaderData<Owner | null>();
   const profile = useRouteLoaderData<typeof profileLoader>("profile");
   const updates = useProfileUpdates(owner?.username, profile);
-  const river = useMatch("/preview");
   const inbox = useMatch("/inbox");
   const home = useMatch("/");
   const auth = useMatch("/register");
@@ -118,6 +118,17 @@ export default function Shell() {
     window.setTimeout(() => setReleased((prev) => prev.filter((n) => n !== id)), 5000);
   }
   const content = useRef<HTMLElement>(null);
+  const navigate = useNavigate();
+  const logoTaps = useRef<number[]>([]);
+  const logoHold = useRef<number | undefined>(undefined);
+  function handleLotusTap() {
+    const now = Date.now();
+    logoTaps.current = [...logoTaps.current.filter((t) => now - t < 3000), now];
+    if (logoTaps.current.length >= 5) {
+      logoTaps.current = [];
+      navigate("/admin/login");
+    }
+  }
   useEffect(() => {
     content.current?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -126,7 +137,6 @@ export default function Shell() {
     <div className={`${css.page} ${paused ? css.paused : ""}`}>
       {!profile &&
         !inbox &&
-        !river &&
         (home ? (
           <div style={{ position: "fixed", inset: 0, zIndex: -1 }}>
             <Lake landing released={released} />
@@ -136,7 +146,24 @@ export default function Shell() {
         ))}
       <header className={css.header}>
         <Link to="/" className={css.brand} aria-label="WishVerse home">
-          <Lotus />
+          <span
+            onClick={(e) => {
+              handleLotusTap();
+              if (logoTaps.current.length === 0) e.preventDefault();
+            }}
+            onPointerDown={() => {
+              window.clearTimeout(logoHold.current);
+              logoHold.current = window.setTimeout(() => {
+                logoTaps.current = [];
+                navigate("/admin/login");
+              }, 2000);
+            }}
+            onPointerUp={() => window.clearTimeout(logoHold.current)}
+            onPointerCancel={() => window.clearTimeout(logoHold.current)}
+            onPointerLeave={() => window.clearTimeout(logoHold.current)}
+          >
+            <Lotus />
+          </span>
           WishVerse
         </Link>
         <nav className={css.nav} aria-label="Main">
@@ -217,7 +244,7 @@ export default function Shell() {
         ref={content}
         tabIndex={-1}
         className={
-          home ? css.landing : profile || inbox || river ? css.profileContent : css.content
+          home ? css.landing : profile || inbox ? css.profileContent : css.content
         }
       >
         <Outlet

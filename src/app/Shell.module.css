@@ -99,9 +99,17 @@
   border: 1px solid #ffedcd55;
   border-radius: 50%;
   background: #fff1d60a;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 .icon:hover {
-  background: #fff1d620;
+  background: #ffb23820;
+  border-color: #ffd082aa;
+  color: #ffd27f;
+  transform: translateY(-1px);
 }
 .help {
   font-size: 16px;
@@ -242,12 +250,18 @@
 }
 .dialog {
   margin: auto;
-  border: 1px solid #ffce8055;
-  background: #141735;
+  border: 1px solid #ffce8066;
+  background:
+    radial-gradient(ellipse at top, #513c7855, transparent 60%),
+    linear-gradient(160deg, #161a3ef5, #13112cf5);
   color: var(--paper);
   width: min(92%, 440px);
-  border-radius: 24px;
+  border-radius: 26px;
   padding: 32px;
+  box-shadow:
+    0 30px 80px #04051ca0,
+    inset 0 1px #fff1d624;
+  backdrop-filter: blur(18px);
 }
 .dialog::backdrop {
   background: #040521aa;
@@ -358,15 +372,22 @@
   font-size: 14px;
   font-weight: 600;
   color: #e3dcf5;
-  padding: 8px 0;
-  border-radius: 12px;
+  padding: 9px 0;
+  border-radius: 14px;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 .ownerNav a:hover {
-  background: #ffbf5912;
+  background: #ffbf5918;
+  color: #ffe2ad;
+  transform: translateY(-1px);
 }
 .ownerNav a[aria-current] {
   color: #ffcb74;
-  background: #ffbf591c;
+  background: #ffbf5922;
+  box-shadow: inset 0 0 0 1px #ffcb743d;
 }
 @media (max-width: 650px) {
   .header {
@@ -534,9 +555,13 @@
   gap: 12px;
   align-items: center;
   color: #ffdf9f;
-  box-shadow: 0 10px 40px #0a062c80;
-  background: #171838;
-  border: 1px solid #ffbf5980;
+  box-shadow:
+    0 12px 44px #0a062ca0,
+    0 0 24px #ffb23828,
+    inset 0 1px #fff1d624;
+  background: linear-gradient(120deg, #1b1e48ee, #261c47ee);
+  backdrop-filter: blur(14px);
+  border: 1px solid #ffbf5999;
   border-radius: 32px;
   padding: 6px 12px 6px 20px;
   top: 18px;
@@ -560,12 +585,20 @@
   border-radius: 50%;
   border: 1px solid #ffedcd55;
   background: #fff1d60a;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 .music:hover,
 .music[aria-pressed="true"] {
   color: #ffc257;
-  background: #ffb23822;
-  border-color: #ffc257;
+  background: #ffb23826;
+  border-color: #ffc257cc;
+  box-shadow: 0 0 18px #ffb23838;
+  transform: translateY(-1px);
 }
 @media (max-width: 650px) {
   .music {
@@ -670,12 +703,13 @@
   width: min(94%, 1500px);
   padding: 12px clamp(16px, 2.4vw, 28px);
   border-radius: 999px;
-  background: linear-gradient(120deg, #1e1a46b8, #2a1d4ea0);
-  border: 1px solid #ffe2a63d;
-  backdrop-filter: blur(16px) saturate(1.4);
+  background: linear-gradient(120deg, #1b1945c4, #281c4db0);
+  border: 1px solid #ffe2a648;
+  backdrop-filter: blur(18px) saturate(1.45);
   box-shadow:
-    0 12px 40px #05041a55,
-    inset 0 1px #ffffff1c;
+    0 14px 42px #05041a66,
+    0 1px 0 #ffd88a22,
+    inset 0 1px #ffffff24;
 }
 .brand {
   background: linear-gradient(90deg, #fff1d6, #ffc466 55%, #ff8fb1);

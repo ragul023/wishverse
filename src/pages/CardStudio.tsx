@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { Send, X, CheckCircle2, LockKeyhole } from "lucide-react";
-import { artwork, api, registration, statusOf, mockMode, type Profile } from "../api";
+import { artwork, api, registration, statusOf, type Profile } from "../api";
 import { useShell } from "../app/Shell";
 import { pagePath } from "../app/loaders";
 import { Link, useSearchParams } from "react-router";
@@ -49,7 +49,7 @@ export default function CardStudio() {
     if (busy || sent) return;
     const parsed = registration.shape.username.safeParse(address.trim().replace(/^@/, ""));
     if (!parsed.success) {
-      fail("Enter a WishVerse username, such as @nila_2027.");
+      fail("Enter a valid WishVerse username (without @).");
       return;
     }
     wait(true);
@@ -195,12 +195,6 @@ export default function CardStudio() {
                   : "The reveal time has passed. They can open the card right away."}
               </p>
             </>
-          )}
-          {mockMode && (
-            <small>
-              Demo mode: delivery works only in this browser. Keep the recipient’s original tab
-              open. Try @nila_2027 for a sample page.
-            </small>
           )}
           {error && <p role="alert">{error}</p>}
           {sent && person ? (
