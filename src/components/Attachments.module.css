@@ -1,0 +1,50 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.row button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffe2a5;
+  background: #ffcf850a;
+  padding: 8px 11px;
+  border-radius: 12px;
+  border: 1px solid #f8d89945;
+  font-size: 14px;
+  font-weight: 550;
+}
+.row button:hover {
+  background: #ffcf8522;
+}
+.row button:disabled {
+  opacity: 0.6;
+}
+.row svg {
+  width: 16px;
+  height: 18px;
+}
+.media p {
+  font-size: 13px;
+  color: #ccc7de;
+  margin: 6px 0;
+}
+.media p[role="alert"] {
+  color: #ffadb4;
+}
+.row img {
+  width: 82px;
+  height: 62px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+.row audio {
+  flex: 1;
+  min-width: 120px;
+  height: 42px;
+}
+.row + .row {
+  margin-top: 10px;
+}

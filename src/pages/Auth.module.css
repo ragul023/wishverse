@@ -1,0 +1,103 @@
+.auth {
+  padding-block: 24px 26px;
+  max-width: 452px;
+}
+.auth h1 {
+  font-size: clamp(30px, 3vw, 38px);
+}
+.auth h1 + p {
+  margin-top: 7px;
+  font-size: 15px;
+}
+.auth form {
+  text-align: left;
+  margin-top: 22px;
+}
+.field {
+  margin-block: 14px;
+}
+.field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.input {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-radius: 12px;
+  border: 1px solid #e1daff4d;
+  background: #0b0d278c;
+  color: #b4b0d0;
+  padding-left: 14px;
+  transition:
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+.input input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  outline: none;
+  color: var(--paper);
+  font-size: 16px;
+  padding-right: 10px;
+  color-scheme: dark;
+}
+.input input::placeholder {
+  color: #aaa8c1;
+}
+.input button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+.input button:hover {
+  color: #ffca65;
+}
+.input:focus-within {
+  border-color: #ffc46c;
+  box-shadow: 0 0 0 3px #ffa72324;
+  color: #ffc46c;
+}
+.input:has(input[aria-invalid="true"]) {
+  border-color: #ff8e97;
+}
+.auth .hint,
+.auth .error,
+.auth .note {
+  font-size: 13px;
+  margin-top: 6px;
+  color: #c8c4dc;
+}
+.auth .error {
+  color: #ffadb4;
+}
+.auth .switch {
+  font-size: 15px;
+  margin-top: 18px;
+}
+.auth .note {
+  margin-top: 10px;
+}
+@media (max-height: 820px) {
+  .auth {
+    padding-block: 16px 20px;
+  }
+  .auth form {
+    margin-top: 14px;
+  }
+  .field {
+    margin-block: 10px;
+  }
+  .auth form button[type="submit"] {
+    margin-top: 16px;
+  }
+  .auth .switch {
+    margin-top: 12px;
+  }
+}

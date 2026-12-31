@@ -1,0 +1,95 @@
+button.save {
+  background: #862940;
+  color: #fff1d6;
+  padding: 10px 20px;
+  margin: 8px 0;
+}
+.offscreen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.card {
+  width: 360px;
+  height: 640px;
+  padding: 26px 20px 0;
+  background:
+    radial-gradient(circle at 8px 8px, #ffdf983d 1px, transparent 1.4px) 0 0/24px 24px,
+    linear-gradient(160deg, #102a43, #4b3f72 58%, #a55262);
+  color: #43213a;
+  font-family: "Figtree Variable", sans-serif;
+  text-align: left;
+}
+.sheet {
+  height: 544px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(130deg, #fff5df, #ffe6b8);
+  border-radius: 5px;
+  box-shadow: 0 9px 20px #11092466;
+  outline: 3px double #bb794866;
+  outline-offset: -10px;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #9e3040;
+  font:
+    24px Gloock,
+    serif;
+  border-bottom: 1px dashed #b7825f;
+  padding-bottom: 14px;
+}
+.head small {
+  display: block;
+  font: 650 10px "Figtree Variable";
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+.stamp {
+  display: grid;
+  place-items: center;
+  color: #ffe6b8;
+  padding: 4px;
+  background: #ac3244;
+  border: 3px dashed #ffe6b8;
+  transform: rotate(8deg);
+  font: 650 8px "Figtree Variable";
+  letter-spacing: 2px;
+}
+.note {
+  font:
+    34px/1.21 Caveat,
+    cursive;
+  overflow-wrap: anywhere;
+  min-height: 0;
+  flex: 1;
+  margin-block: 16px;
+  align-content: center;
+}
+.signature {
+  font-weight: 650;
+  text-align: right;
+  color: #972841;
+  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #ffe6b8;
+  height: 68px;
+  font:
+    18px Gloock,
+    serif;
+}

@@ -1,0 +1,10 @@
+{
+  "description": "Create a New Year wish page, collect sealed messages from friends, and reveal them as lanterns to cherish, share, and revisit.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

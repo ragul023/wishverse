@@ -1,0 +1,256 @@
+.profile {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  text-align: center;
+  text-shadow: 0 2px 12px #110f31a6;
+  overflow-wrap: anywhere;
+}
+.water {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ripple {
+  position: absolute;
+  border: 2px solid #ffce82;
+  border-radius: 50%;
+  width: 130px;
+  height: 24px;
+  translate: -50% -50%;
+  box-shadow:
+    0 0 15px #ffba554d,
+    inset 0 0 12px #ffcf7569;
+  animation: spread 1.4s ease-out forwards;
+}
+.ripple:after {
+  content: "";
+  position: absolute;
+  inset: 5px 20px;
+  border: 1px solid #fff1d6;
+  border-radius: 50%;
+}
+@keyframes spread {
+  from {
+    scale: 0.08;
+  }
+  to {
+    scale: 2;
+    opacity: 0;
+  }
+}
+.hero,
+.footer {
+  align-self: center;
+  position: relative;
+  justify-self: center;
+  max-width: 100%;
+}
+.hero {
+  padding: 24px 0 28px;
+  width: min(92vw, 750px);
+}
+.hero:before {
+  position: absolute;
+  content: "";
+  z-index: -1;
+  inset: -9% -6%;
+  background: radial-gradient(ellipse closest-side, #1c1645a6 5%, #1c16454d 74%, transparent);
+}
+.hero .eyebrow {
+  gap: 9px;
+  font-size: clamp(11px, 1vw, 14px);
+  letter-spacing: 0.19em;
+  margin-bottom: clamp(14px, 2.1vh, 25px);
+}
+.eyebrow span {
+  margin: 0 6px;
+}
+.hero h1 {
+  font:
+    400 clamp(41px, 5.9vw, 96px)/1.08 Gloock,
+    serif;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  margin: auto;
+  max-width: min(56vw, 780px);
+}
+.hero h1.longName {
+  font-size: clamp(28px, 3.7vw, 53px);
+}
+.hero h1 em {
+  font-style: normal;
+  color: #ffc158;
+  white-space: nowrap;
+}
+.handle {
+  color: #e7dff7;
+  font-size: clamp(15px, 1.25vw, 19px);
+  margin-top: 9px;
+}
+.timer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 2vw, 36px);
+  margin: clamp(24px, 4.2vh, 54px) auto 0;
+}
+.timer div {
+  display: flex;
+  flex-direction: column;
+  min-width: clamp(55px, 5vw, 90px);
+  position: relative;
+  gap: 6px;
+}
+.timer div + div:before,
+.timer div + div:after {
+  content: "";
+  position: absolute;
+  left: calc(clamp(12px, 2vw, 36px) / -2 - 2px);
+  top: 22%;
+  width: 5px;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: #ffcf87;
+}
+.timer div + div:after {
+  top: 44%;
+}
+.timer b {
+  font-size: clamp(34px, min(4vw, 6.7vh), 64px);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+.timer span {
+  font-size: clamp(10px, 0.85vw, 13px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffe0aa;
+  font-weight: 600;
+}
+.date,
+.footer > p {
+  font-size: clamp(14px, 1.2vw, 18px);
+  color: #fff2e1;
+  text-shadow:
+    0 1px 6px #160b36,
+    0 0 12px #160b36;
+}
+.date {
+  margin: clamp(15px, 2.6vh, 32px) auto 0;
+  line-height: 1.55;
+}
+.date time {
+  white-space: nowrap;
+}
+.revealed {
+  font:
+    clamp(26px, 3vw, 45px) Gloock,
+    serif;
+  color: #ffcf75;
+  margin-top: 4vh;
+}
+.hero :is(a, button) {
+  margin-top: clamp(22px, 3.4vh, 42px);
+  text-shadow: none;
+}
+.footer {
+  min-height: max(23svh, 142px);
+  padding: 22px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.footer > div {
+  margin: 0;
+}
+.footer .view {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #ffe0a9;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px 12px;
+}
+.view:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.footer dialog {
+  text-shadow: none;
+}
+@media (max-width: 800px) {
+  .hero {
+    width: 100%;
+    padding: 28px 10px;
+  }
+  .hero h1 {
+    max-width: 73vw;
+    font-size: clamp(40px, 8.9vw, 62px);
+  }
+  .hero h1 em {
+    display: block;
+  }
+  .hero .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    gap: 6px;
+  }
+  .eyebrow span {
+    width: 28px;
+  }
+  .timer {
+    margin-top: 28px;
+    gap: 14px;
+  }
+  .timer b {
+    font-size: clamp(28px, 7vw, 44px);
+  }
+  .timer span {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+  .timer div {
+    min-width: clamp(44px, 12vw, 65px);
+  }
+  .timer div + div:before,
+  .timer div + div:after {
+    width: 3px;
+    left: -8px;
+  }
+  .date {
+    max-width: 73vw;
+    font-size: 14px;
+  }
+  .date time {
+    display: block;
+  }
+  .footer {
+    padding: 18px 8px;
+    gap: 10px;
+  }
+  .footer > p {
+    max-width: 80vw;
+    font-size: 14px;
+  }
+}
+@media (max-height: 760px) {
+  .hero {
+    padding-block: 16px;
+  }
+  .timer {
+    margin-top: 18px;
+  }
+  .footer {
+    padding-block: 12px;
+  }
+  .hero :is(a, button) {
+    margin-top: 18px;
+  }
+}

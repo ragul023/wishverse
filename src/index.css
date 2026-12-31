@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "@fontsource/gloock/index.css";
+@import "@fontsource-variable/figtree/index.css";
+@import "@fontsource/caveat/index.css";
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+@layer base {
+  :root {
+    --lake: #102a43;
+    --dusk: #4b3f72;
+    --lantern: #ffb238;
+    --seal: #c8344a;
+    --paper: #fff1d6;
+    --jade: #3fa796;
+    font-family: "Figtree Variable", sans-serif;
+    background: var(--lake);
+  }
+  button {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: Gloock, serif;
+  }
+}
