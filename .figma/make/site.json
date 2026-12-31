@@ -1,5 +1,8 @@
 {
   "description": "Create a New Year wish page, collect sealed messages from friends, and reveal them as lanterns to cherish, share, and revisit.",
+  "icons": {
+    "icon": "/favicon.svg"
+  },
   "robots": {
     "index": false
   },
