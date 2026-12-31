@@ -239,7 +239,6 @@
   gap: 9vw;
   min-height: 82svh;
   padding: 10vh 8%;
-  perspective: 900px;
   background: radial-gradient(ellipse at 30% 50%, #bf557633, transparent 47%);
 }
 .chapter:nth-child(even) {
@@ -249,6 +248,7 @@
 .chapter > div:first-child {
   width: min(32vw, 330px);
   filter: drop-shadow(0 16px 44px #ff874635);
+  will-change: transform;
 }
 .chapter > div:last-child {
   width: min(42vw, 490px);

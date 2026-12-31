@@ -11,7 +11,7 @@ pnpm dev
 
 `pnpm exec tsc --noEmit` checks strict typing. `pnpm build` produces `dist/`.
 
-Use `api` from `src/api/index.ts` only. Types and Zod schemas: `src/api/types.ts`. With `VITE_USE_MOCK=true` (default), `src/api/mock.ts` keeps temporary data in one tab until reload. Use test credentials only. No backend, cross-device sharing or permanent storage is provided. The landing animation does not send data.
+Use `api` from `src/api/index.ts` only. Types and Zod schemas: `src/api/types.ts`. Development defaults to mock mode; set `VITE_USE_MOCK=false` to use the API while developing. Production builds always use the Express API at `/api`. The development mock keeps temporary data in one tab until reload and has no backend, cross-device sharing or permanent storage. Use test credentials only in mock mode. The landing animation does not send data.
 
 ## Trying the account flow
 
@@ -34,9 +34,9 @@ The public profile and `/@username/write` do not require login. When hosting the
 2. Choose **Send a card**, enter a nonblank name and message (up to 500 characters), select a category, shape and colour, and optionally add a clue. A clue hides the sender’s name when the wish opens.
 3. **Seal & send** calls `api.send`. The form keeps its draft on error. On confirmation the sender sees the lantern leave, followed by a link back to the profile and an invitation to create a page. Signed-in users can return to their existing page.
 
-For mock delivery, the public lookup returns a tab-specific `BroadcastChannel` address. The guest sends the new wish there; the recipient tab validates it, keeps it in memory, and acknowledges it with sealed metadata only. This simulates delivery, not secure storage or authentication. Use fictional content and distinct test handles. Refreshing the recipient tab discards its mock data. The sample profile is local to each tab. With `VITE_USE_MOCK=false`, submission uses the multipart endpoint below.
+For mock delivery, the public lookup returns a tab-specific `BroadcastChannel` address. The guest sends the new wish there; the recipient tab validates it, keeps it in memory, and acknowledges it with sealed metadata only. This simulates delivery, not secure storage or authentication. Use fictional content and distinct test handles. Refreshing the recipient tab discards its mock data. The sample profile is local to each tab. With `VITE_USE_MOCK=false` during development, submission uses the multipart endpoint below; production builds always use this real API.
 
-Set `VITE_REVEAL_AT` in `.env.local` to a timestamp including the offset. Default: `2027-01-01T00:00:00+05:30` (midnight India time). Use `2020-01-01T00:00:00Z` to test an unlocked inbox or a future timestamp to test sealing. Restart Vite after changes. For Axios (`src/api/http.ts`), set `VITE_USE_MOCK=false` and `VITE_API_URL=/api` or an absolute base URL. The server determines the real reveal time.
+Set `VITE_REVEAL_AT` in `.env.local` to a timestamp including the offset. Default: `2027-01-01T00:00:00+05:30` (midnight India time). Use `2020-01-01T00:00:00Z` to test an unlocked inbox or a future timestamp to test sealing. Restart Vite after changes. For Axios (`src/api/http.ts`), development can set `VITE_USE_MOCK=false` and `VITE_API_URL=/api` or an absolute base URL. Production always uses the real API at `/api`. The server determines the real reveal time.
 
 ## River journey
 
@@ -92,7 +92,7 @@ Studio drafts (including photos), world preferences, name filters and time capsu
 
 ## Production Backend — Encrypted Wish Format (E2EE)
 
-When `VITE_USE_MOCK=false`, `src/api/http.ts` talks to the Express + PostgreSQL backend in `server/` using end-to-end encryption (Web Crypto API).
+In a production build, `src/api/http.ts` talks to the Express + PostgreSQL backend in `server/` using end-to-end encryption (Web Crypto API).
 
 ### Client-side crypto modules
 

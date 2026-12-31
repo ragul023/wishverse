@@ -7,7 +7,7 @@ import { Link } from "react-router";
 import StylePicker from "../components/StylePicker";
 import Greeting, { designs } from "../components/Greeting";
 import style from "./Home.module.css";
-import { ArrowRight, PenLine, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Lotus } from "../components/Lake";
 import { useShell } from "../app/Shell";
 import { pagePath } from "../app/loaders";
@@ -33,15 +33,9 @@ export default function Home() {
               <br />
               <em>wishes</em>
             </h1>
-            <p>
-              Send a New Year card, then sail down a river of wishes from your favourite people.
-            </p>
+            <p>Create your WishVerse page and collect New Year cards from your favourite people.</p>
             <div className={style.buttons}>
-              <Link className={css.cta} to={`/cards?style=${index}`}>
-                <PenLine size={19} />
-                Make a card
-              </Link>
-              <Link className={css.preview} to={owner ? pagePath(owner.username) : "/register"}>
+              <Link className={css.cta} to={owner ? pagePath(owner.username) : "/register"}>
                 {owner ? "My page" : "Create my page"}
                 <ArrowRight size={18} />
               </Link>
@@ -60,14 +54,14 @@ export default function Home() {
                   />
                 );
                 return offset === 0 ? (
-                  <Link
+                  <div
                     key={i}
-                    to={`/cards?style=${index}`}
-                    aria-label={`Customise ${art.theme} card`}
+                    role="img"
+                    aria-label={`${art.theme} New Year card preview`}
                     className={style.front}
                   >
                     {card}
-                  </Link>
+                  </div>
                 ) : (
                   <button
                     key={i}
@@ -118,17 +112,17 @@ export default function Home() {
 const chapters = [
   [
     "Create",
-    "A card in your handwriting",
-    "Choose a design, draw on the cover and turn the page for a longer note.",
-    "Make a card",
-    "/cards",
+    "A page full of wishes",
+    "Create your page and invite your favourite people to send you a card.",
+    "Create my page",
+    "/register",
   ],
   [
     "Send",
     "A secret on the water",
-    "Seal the card inside a lantern, a paper boat or a drawing of your own.",
-    "Choose a surprise",
-    "/cards",
+    "Seal a message inside a lantern, a paper boat or a drawing of your own.",
+    "Create my page",
+    "/register",
   ],
   [
     "Discover",
@@ -150,12 +144,10 @@ function Chapter({ step, index, art }: { step: string[]; index: number; art: num
   const target = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 0.5, 1], [95, 0, -115]),
-    rotateY = useTransform(scrollYProgress, [0, 0.45, 1], [index === 0 ? 75 : -28, 0, 26]),
-    scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.6, 1, 1.08]);
+  const y = useTransform(scrollYProgress, [0, 0.5, 1], [32, 0, -32]);
   return (
     <section className={style.chapter} ref={target}>
-      <motion.div style={paused || reduced ? {} : { y, rotateY, scale }}>
+      <motion.div style={paused || reduced ? {} : { y }}>
         {index === 0 ? (
           <Greeting art={designs[art]} message="Here’s to more mornings by the sea." name="Nila" />
         ) : index === 1 ? (
@@ -188,15 +180,7 @@ function Chapter({ step, index, art }: { step: string[]; index: number; art: num
         <Link
           className={css.cta}
           to={
-            index === 2
-              ? owner
-                ? "/inbox"
-                : "/register"
-              : index === 3 && owner
-                ? "/jar"
-                : step[4] === "/cards"
-                  ? `/cards?style=${art}`
-                  : step[4]
+            index === 2 ? (owner ? "/inbox" : "/register") : index === 3 && owner ? "/jar" : step[4]
           }
         >
           {index === 2 && !owner

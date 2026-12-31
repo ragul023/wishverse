@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { Undo2, Redo2, Trash2, Check, PenLine, Download, Send } from "lucide-react";
 import StylePicker from "./StylePicker";
 import { avatars, type Artwork } from "../api/types";
@@ -23,18 +23,35 @@ export default function CardEditor({
   standalone?: boolean;
   onSend?: () => void;
 }) {
+  type Stroke = Artwork["strokes"][number];
   const [ink, pick] = useState("#fff4cc"),
     [size, resize] = useState(4);
   const [drawing, draw] = useState(false);
+  const [activeStroke, setActiveStroke] = useState<Stroke | null>(null);
   const [brush, pen] = useState<(typeof brushes)[number]>("Pen"),
     [signature, sign] = useState(false),
     [selected, pickSticker] = useState(0);
   const [redo, setRedo] = useState<Artwork["strokes"]>([]);
   const [status, say] = useState("");
   const pointer = useRef<number | null>(null),
-    card = useRef<HTMLDivElement>(null);
+    card = useRef<HTMLDivElement>(null),
+    bounds = useRef<DOMRect | null>(null),
+    activePoints = useRef<string[]>([]),
+    activePointsLength = useRef(0),
+    liveStroke = useRef<SVGPolylineElement | null>(null),
+    frame = useRef<number | null>(null);
+  const attachLiveStroke = useCallback((element: SVGPolylineElement | null) => {
+    liveStroke.current = element;
+    if (element) element.setAttribute("points", activePoints.current.join(" "));
+  }, []);
+  useEffect(
+    () => () => {
+      if (frame.current !== null) cancelAnimationFrame(frame.current);
+    },
+    [],
+  );
   function point(event: PointerEvent<SVGSVGElement>) {
-    const rect = event.currentTarget.getBoundingClientRect();
+    const rect = bounds.current ?? event.currentTarget.getBoundingClientRect();
     return `${Math.round(Math.max(0, Math.min(320, ((event.clientX - rect.left) * 320) / rect.width)))},${Math.round(Math.max(0, Math.min(400, ((event.clientY - rect.top) * 400) / rect.height)))}`;
   }
   function start(event: PointerEvent<SVGSVGElement>) {
@@ -43,27 +60,50 @@ export default function CardEditor({
       say("Stroke limit reached. Undo a line to continue.");
       return;
     }
+    bounds.current = event.currentTarget.getBoundingClientRect();
     pointer.current = event.pointerId;
     event.currentTarget.setPointerCapture(event.pointerId);
     setRedo([]);
     say("");
     const first = point(event);
-    change({
-      ...art,
-      strokes: [
-        ...art.strokes,
-        { points: `${first} ${first}`, colour: ink, width: size, brush, signature },
-      ],
-    });
+    activePoints.current = [first, first];
+    activePointsLength.current = first.length * 2 + 1;
+    setActiveStroke({ points: `${first} ${first}`, colour: ink, width: size, brush, signature });
   }
   function move(event: PointerEvent<SVGSVGElement>) {
+    if (pointer.current !== event.pointerId || !activeStroke) return;
+    const next = point(event);
+    if (
+      activePoints.current.at(-1) === next ||
+      activePointsLength.current + next.length + 1 > 50000
+    )
+      return;
+    activePoints.current.push(next);
+    activePointsLength.current += next.length + 1;
+    if (frame.current === null) {
+      frame.current = requestAnimationFrame(() => {
+        frame.current = null;
+        liveStroke.current?.setAttribute("points", activePoints.current.join(" "));
+      });
+    }
+  }
+  function finish(event: PointerEvent<SVGSVGElement>) {
     if (pointer.current !== event.pointerId) return;
-    const last = art.strokes.at(-1);
-    if (!last || last.points.length > 49990) return;
-    change({
-      ...art,
-      strokes: [...art.strokes.slice(0, -1), { ...last, points: last.points + " " + point(event) }],
-    });
+    pointer.current = null;
+    bounds.current = null;
+    if (frame.current !== null) {
+      cancelAnimationFrame(frame.current);
+      frame.current = null;
+    }
+    if (activeStroke) {
+      change({
+        ...art,
+        strokes: [...art.strokes, { ...activeStroke, points: activePoints.current.join(" ") }],
+      });
+    }
+    activePoints.current = [];
+    activePointsLength.current = 0;
+    setActiveStroke(null);
   }
   async function download() {
     say("Preparing…");
@@ -96,9 +136,15 @@ export default function CardEditor({
             aria-label="Card preview and freehand drawing surface"
             onPointerDown={drawing ? start : undefined}
             onPointerMove={move}
-            onLostPointerCapture={() => (pointer.current = null)}
+            onPointerUp={finish}
+            onPointerCancel={finish}
+            onLostPointerCapture={finish}
           >
-            <Ink strokes={art.strokes} />
+            <Ink
+              strokes={art.strokes}
+              activeStroke={activeStroke ?? undefined}
+              activeStrokeRef={attachLiveStroke}
+            />
             {!drawing &&
               art.decorations?.map((d, i) => (
                 <circle

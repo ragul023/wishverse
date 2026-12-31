@@ -47,7 +47,7 @@ export function guardedApi(source: WishApi): WishApi {
   };
 }
 const env = import.meta.env;
-export const mockMode = env.VITE_USE_MOCK !== "false";
+export const mockMode = env.DEV && env.VITE_USE_MOCK !== "false";
 export function statusOf(error: unknown) {
   if (error instanceof Response) return error.status;
   if (isAxiosError(error)) return error.response?.status;

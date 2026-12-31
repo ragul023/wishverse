@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from "react";
+import { useId, type ReactNode, type Ref } from "react";
 import { Heart, Star, Flower2, Sparkles, Flame, PartyPopper } from "lucide-react";
 import Scenery from "./Scenery";
 import { themes, avatars, type Artwork } from "../api/types";
@@ -103,8 +103,39 @@ export function Buddy({
     </svg>
   );
 }
-export function Ink({ strokes }: { strokes: Artwork["strokes"] }) {
+export function Ink({
+  strokes,
+  activeStroke,
+  activeStrokeRef,
+}: {
+  strokes: Artwork["strokes"];
+  activeStroke?: Artwork["strokes"][number];
+  activeStrokeRef?: Ref<SVGPolylineElement>;
+}) {
   const id = useId();
+  function line(
+    stroke: Artwork["strokes"][number],
+    key: number | "active",
+    ref?: Ref<SVGPolylineElement>,
+  ) {
+    return (
+      <polyline
+        key={key}
+        ref={ref}
+        points={stroke.points}
+        stroke={stroke.brush === "Rainbow" ? `url(#${id})` : stroke.colour}
+        opacity={stroke.brush === "Watercolour" ? 0.45 : 1}
+        strokeDasharray={stroke.brush === "Glitter" ? `1 ${stroke.width + 2}` : undefined}
+        style={{
+          filter: stroke.brush === "Neon" ? `drop-shadow(0 0 5px ${stroke.colour})` : undefined,
+        }}
+        strokeWidth={stroke.width}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+    );
+  }
   return (
     <>
       {" "}
@@ -115,22 +146,8 @@ export function Ink({ strokes }: { strokes: Artwork["strokes"] }) {
           ))}
         </linearGradient>
       </defs>
-      {strokes.map((line, i) => (
-        <polyline
-          key={i}
-          points={line.points}
-          stroke={line.brush === "Rainbow" ? `url(#${id})` : line.colour}
-          opacity={line.brush === "Watercolour" ? 0.45 : 1}
-          strokeDasharray={line.brush === "Glitter" ? `1 ${line.width + 2}` : undefined}
-          style={{
-            filter: line.brush === "Neon" ? `drop-shadow(0 0 5px ${line.colour})` : undefined,
-          }}
-          strokeWidth={line.width}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          fill="none"
-        />
-      ))}
+      {strokes.map((stroke, i) => line(stroke, i))}
+      {activeStroke && line(activeStroke, "active", activeStrokeRef)}
     </>
   );
 }

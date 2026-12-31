@@ -136,6 +136,16 @@ export const skyline = (
     })}
   </g>
 );
+const landingShore = (
+  <g id="bank">
+    <path
+      fill="#473157"
+      d="M0 548Q156 503 314 530T604 532Q764 492 938 526T1230 526Q1342 505 1440 530V644H0"
+    />
+    <path fill="#251e44" d="M0 579Q196 547 390 576T774 577Q988 543 1185 575T1440 574V644H0" />
+    <path fill="#171833" d="M0 611Q240 582 480 609T960 610Q1210 582 1440 608V644H0" />
+  </g>
+);
 const positions = [
   [13, 29, 8, -13],
   [24, 45, 3.7, 10],
@@ -250,7 +260,7 @@ function Lake({
         </defs>
         <rect width="1440" height="650" fill="url(#sky)" />
         {lanterns && <rect width="1440" height="650" fill="#040d2b" opacity="var(--night,0)" />}
-        {Array.from({ length: 540 }, (_, i) => {
+        {Array.from({ length: landing ? 220 : 540 }, (_, i) => {
           const x = random(i) * 1440,
             y = random(i + 650) * 588;
           return (
@@ -263,7 +273,7 @@ function Lake({
             />
           );
         })}
-        {skyline}
+        {landing ? landingShore : skyline}
         <rect y="640" width="1440" height="260" fill="url(#water)" />
         {lanterns && (
           <rect y="640" width="1440" height="260" fill="#071334" opacity="var(--night,0)" />
@@ -274,7 +284,7 @@ function Lake({
           opacity=".64"
           filter="url(#blur)"
         />
-        {Array.from({ length: 620 }, (_, i) => (
+        {Array.from({ length: landing ? 240 : 620 }, (_, i) => (
           <rect
             key={i}
             x={random(i) * 1440}
@@ -286,9 +296,12 @@ function Lake({
             opacity={random(i + 60) * 0.32}
           />
         ))}
-        {[45, 125, 202, 290, 422, 578, 723, 911, 1072, 1212, 1360].map((x, j) => (
+        {(landing
+          ? [45, 202, 422, 723, 1072, 1360]
+          : [45, 125, 202, 290, 422, 578, 723, 911, 1072, 1212, 1360]
+        ).map((x, j) => (
           <g key={x} className={css.sheen} style={{ animationDelay: `-${j * 0.48}s` }}>
-            {Array.from({ length: j === 6 ? 64 : 32 }, (_, i) => {
+            {Array.from({ length: landing ? 18 : j === 6 ? 64 : 32 }, (_, i) => {
               const r = random(j * 12 + i);
               return (
                 <rect
@@ -313,7 +326,7 @@ function Lake({
           style={{ left: 40 + i * 26 + "%", top: 7 + i * 5 + "%", animationDelay: -i * 3.4 + "s" }}
         />
       ))}
-      {Array.from({ length: 48 }, (_, i) => (
+      {Array.from({ length: landing ? 14 : 48 }, (_, i) => (
         <i
           key={i}
           className={css.spark}
@@ -351,7 +364,7 @@ function Lake({
           </div>
         );
       })}
-      {(lanterns || landing) && <WaterLights />}
+      {(lanterns || landing) && <WaterLights count={landing ? 4 : 6} />}
       {released.map((n) => (
         <div className={css.launch} key={n} style={{ left: `${46 + (n % 3) * 4}%` }}>
           <Lantern />
@@ -361,7 +374,7 @@ function Lake({
   );
 }
 
-function WaterLights() {
+function WaterLights({ count = 6 }: { count?: number }) {
   return (
     <>
       {[
@@ -371,48 +384,50 @@ function WaterLights() {
         [94, 91, 9],
         [3, 75, 3],
         [72, 74, 2.6],
-      ].map(([x, y, w], i) => (
-        <div
-          key={i}
-          className={css.diya}
-          style={{
-            left: x + "%",
-            top: y + "%",
-            width: `min(${w}vw,${1.7 * w}vh)`,
-            animationDelay: -i * 1.1 + "s",
-          }}
-        >
-          <svg viewBox="0 0 110 100" overflow="visible">
-            <ellipse cx="55" cy="77" rx="59" ry="6" fill="none" stroke="#fca164" opacity=".42" />
-            <ellipse cx="55" cy="76" rx="72" ry="10" fill="none" stroke="#ffac68" opacity=".2" />
-            <path
-              d="M8 49Q55 65 102 49Q94 75 55 75Q16 75 8 49"
-              fill="#98273f"
-              stroke="#f68d44"
-              strokeWidth="2"
-            />
-            <path
-              d="M18 55Q55 87 92 55"
-              stroke="#ffab48"
-              fill="none"
-              strokeWidth="3"
-              strokeDasharray="3 4"
-            />
-            <ellipse cx="55" cy="51" rx="45" ry="5" fill="#ffb22e" />
-            <g className={css.flame}>
-              <path d="M56 51C28 49 57 18 52 3C64 18 77 48 56 51" fill="#ff9018" />
-              <path d="M55 51Q41 46 55 23Q72 50 55 51" fill="#fff4a7" />
-            </g>
-            <path
-              d="M33 81H80M28 85H68M45 90H79M36 95H63M49 101H65"
-              fill="none"
-              stroke="#ffb435"
-              strokeWidth="2"
-              opacity=".54"
-            />
-          </svg>
-        </div>
-      ))}
+      ]
+        .slice(0, count)
+        .map(([x, y, w], i) => (
+          <div
+            key={i}
+            className={css.diya}
+            style={{
+              left: x + "%",
+              top: y + "%",
+              width: `min(${w}vw,${1.7 * w}vh)`,
+              animationDelay: -i * 1.1 + "s",
+            }}
+          >
+            <svg viewBox="0 0 110 100" overflow="visible">
+              <ellipse cx="55" cy="77" rx="59" ry="6" fill="none" stroke="#fca164" opacity=".42" />
+              <ellipse cx="55" cy="76" rx="72" ry="10" fill="none" stroke="#ffac68" opacity=".2" />
+              <path
+                d="M8 49Q55 65 102 49Q94 75 55 75Q16 75 8 49"
+                fill="#98273f"
+                stroke="#f68d44"
+                strokeWidth="2"
+              />
+              <path
+                d="M18 55Q55 87 92 55"
+                stroke="#ffab48"
+                fill="none"
+                strokeWidth="3"
+                strokeDasharray="3 4"
+              />
+              <ellipse cx="55" cy="51" rx="45" ry="5" fill="#ffb22e" />
+              <g className={css.flame}>
+                <path d="M56 51C28 49 57 18 52 3C64 18 77 48 56 51" fill="#ff9018" />
+                <path d="M55 51Q41 46 55 23Q72 50 55 51" fill="#fff4a7" />
+              </g>
+              <path
+                d="M33 81H80M28 85H68M45 90H79M36 95H63M49 101H65"
+                fill="none"
+                stroke="#ffb435"
+                strokeWidth="2"
+                opacity=".54"
+              />
+            </svg>
+          </div>
+        ))}
     </>
   );
 }
