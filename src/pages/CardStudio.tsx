@@ -163,6 +163,12 @@ export default function CardStudio() {
         </button>
         {sent && <CheckCircle2 size={40} />}
         <h2 id="delivery-title">{sent ? "Card sent!" : "Send a card"}</h2>
+        {sent && (
+          <p>
+            Your card is on its way. Make your own card next, or create a page to collect cards from
+            friends.
+          </p>
+        )}
         <form onSubmit={submit}>
           {!sent && (
             <label>
@@ -198,7 +204,10 @@ export default function CardStudio() {
           )}
           {error && <p role="alert">{error}</p>}
           {sent && person ? (
-            <Link to={pagePath(person.username)}>View their wish page</Link>
+            <div className={css.sentActions}>
+              <Link to="/cards">Make my own card</Link>
+              <Link to={pagePath(person.username)}>View their wish page</Link>
+            </div>
           ) : (
             <button disabled={busy}>
               <Send size={17} />

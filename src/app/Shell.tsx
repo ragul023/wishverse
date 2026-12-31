@@ -103,8 +103,6 @@ export default function Shell() {
   const updates = useProfileUpdates(owner?.username, profile);
   const inbox = useMatch("/inbox");
   const home = useMatch("/");
-  const auth = useMatch("/register");
-  const login = useMatch("/login");
   const navigation = useNavigation();
   const location = useLocation();
   const logout = useFetcher<typeof logoutAction>();
@@ -205,9 +203,11 @@ export default function Shell() {
               )}
             </>
           ) : (
-            <Link className={css.outline} to={login || auth ? "/" : "/login"}>
-              {login || auth ? "Home" : "Log in"}
-            </Link>
+            home && (
+              <Link className={css.outline} to="/login">
+                Log in
+              </Link>
+            )
           )}
           <Music />
           <button
@@ -243,9 +243,7 @@ export default function Shell() {
       <main
         ref={content}
         tabIndex={-1}
-        className={
-          home ? css.landing : profile || inbox ? css.profileContent : css.content
-        }
+        className={home ? css.landing : profile || inbox ? css.profileContent : css.content}
       >
         <Outlet
           context={{ owner, paused, launch, livePage: updates.livePage } satisfies ShellContext}

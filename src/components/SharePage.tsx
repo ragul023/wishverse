@@ -39,7 +39,7 @@ export default function usePageSharing(username: string, name: string, mine: boo
       return;
     }
     try {
-      await navigator.share({ title: "WishVerse · New Year 2027", text, url });
+      await navigator.share({ title: "WishVerse", text, url });
     } catch (error) {
       if (error instanceof Error && error.name === "AbortError") return;
       showQR();

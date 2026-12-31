@@ -72,12 +72,22 @@ interface Receipt {
   card?: WishInput["card"];
   origin?: DOMRect;
 }
-function Sent({ receipt, profile }: { receipt: Receipt; profile: Profile }) {
+function Sent({
+  receipt,
+  profile,
+  onClose,
+}: {
+  receipt: Receipt;
+  profile: Profile;
+  onClose: () => void;
+}) {
   const { owner, paused } = useShell();
   const reduced = useReducedMotion();
   const heading = useRef<HTMLHeadingElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     window.scrollTo(0, 0);
+    dialog.current?.showModal();
     heading.current?.focus({ preventScroll: true });
   }, []);
   const { origin, lantern } = receipt;
@@ -117,13 +127,27 @@ function Sent({ receipt, profile }: { receipt: Receipt; profile: Profile }) {
           )}
         </motion.div>
       )}
-      <motion.section
-        className={`${shell.panel} ${css.sent}`}
+      <motion.dialog
+        ref={dialog}
+        className={`${css.sent} ${css.sentOverlay}`}
+        onCancel={(event) => {
+          event.preventDefault();
+          dialog.current?.close();
+        }}
+        onClose={onClose}
         initial={fly ? { opacity: 0, y: 18 } : false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: fly ? 1.2 : 0, duration: 0.46 }}
       >
         <title>Wish sent · WishVerse</title>
+        <button
+          className={css.sentClose}
+          type="button"
+          aria-label="Close"
+          onClick={() => dialog.current?.close()}
+        >
+          <span aria-hidden="true">×</span>
+        </button>
         <div className={css.mark}>
           <Lotus />
           <Check size={22} />
@@ -134,18 +158,27 @@ function Sent({ receipt, profile }: { receipt: Receipt; profile: Profile }) {
         <p>
           Your card is sealed for <bdi>{profile.name}</bdi>.
         </p>
+        <p className={css.sentPrompt}>
+          Make your own WishVerse card next, or create a page to collect cards from your friends.
+        </p>
         <div className={css.privacy}>
           <LockKeyhole size={15} />
           {sealedUntil(profile.revealAt)}
         </div>
-        <Link to={owner ? pagePath(owner.username) : "/register"} className={shell.cta}>
-          {owner ? "Go to my page" : "Create your own page"}
+        <Link to="/cards" className={`${shell.cta} ${css.sentCta}`}>
+          Make my own card
           <ArrowRight size={18} />
         </Link>
-        <Link className={shell.textLink} to={pagePath(profile.username)}>
+        <Link
+          to={owner ? pagePath(owner.username) : "/register"}
+          className={`${shell.textLink} ${css.sentLink}`}
+        >
+          {owner ? "Go to my page" : "Create my WishVerse page"}
+        </Link>
+        <Link className={`${shell.textLink} ${css.sentLink}`} to={pagePath(profile.username)}>
           Back to @{profile.username}
         </Link>
-      </motion.section>
+      </motion.dialog>
     </>
   );
 }
@@ -206,7 +239,8 @@ function Composer({ profile }: { profile: Profile }) {
       setError("root", { message });
     }
   }
-  if (receipt) return <Sent receipt={receipt} profile={profile} />;
+  if (receipt)
+    return <Sent receipt={receipt} profile={profile} onClose={() => setReceipt(undefined)} />;
   return (
     <form
       className={css.composer}

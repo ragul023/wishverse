@@ -220,6 +220,15 @@
   padding: 13px;
   font-weight: 700;
 }
+.sentActions {
+  display: grid;
+  gap: 10px;
+}
+.delivery .sentActions a + a {
+  border: 1px solid #ffdc9a80;
+  color: #fff1d6;
+  background: #ffffff0a;
+}
 .delivery :disabled {
   opacity: 0.65;
 }

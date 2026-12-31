@@ -33,10 +33,17 @@ export default function Home() {
               <br />
               <em>wishes</em>
             </h1>
-            <p>Create your WishVerse page and collect New Year cards from your favourite people.</p>
+            <p>
+              Create a page to collect cards, or make a New Year card for someone special — no
+              account needed.
+            </p>
             <div className={style.buttons}>
               <Link className={css.cta} to={owner ? pagePath(owner.username) : "/register"}>
                 {owner ? "My page" : "Create my page"}
+                <ArrowRight size={18} />
+              </Link>
+              <Link className={style.secondary} to="/cards">
+                Make a card
                 <ArrowRight size={18} />
               </Link>
             </div>
@@ -120,9 +127,9 @@ const chapters = [
   [
     "Send",
     "A secret on the water",
-    "Seal a message inside a lantern, a paper boat or a drawing of your own.",
-    "Create my page",
-    "/register",
+    "Design and send a personal New Year card to someone special. No account needed.",
+    "Make a card",
+    "/cards",
   ],
   [
     "Discover",

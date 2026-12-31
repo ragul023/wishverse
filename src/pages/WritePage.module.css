@@ -432,6 +432,53 @@
 .sent h1 {
   outline: none;
 }
+.sentOverlay {
+  position: fixed;
+  inset: 0;
+  width: min(100% - 32px, 470px);
+  max-width: none;
+  max-height: min(90vh, 760px);
+  margin: auto;
+  overflow: auto;
+  color: var(--paper);
+  text-align: center;
+  padding: clamp(26px, 5vw, 44px);
+  border: 1px solid #ffcf875c;
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at top, #6b4c8a66, transparent 60%),
+    linear-gradient(160deg, #1c2050f7, #1a1433f7);
+  box-shadow:
+    0 30px 80px #06051d80,
+    0 0 0 1px #ffffff08,
+    inset 0 1px #fff3d62a;
+}
+.sentOverlay::backdrop {
+  background: #040521b8;
+  backdrop-filter: blur(8px);
+}
+.sentClose {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #ffedcd55;
+  border-radius: 50%;
+  color: var(--paper);
+}
+.sentPrompt {
+  color: #dfdded;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+.sentCta {
+  margin: 24px auto 0;
+}
+.sentLink {
+  display: inline-block;
+  margin: 14px 8px 0;
+}
 @media (max-width: 380px) {
   .letter,
   .design {

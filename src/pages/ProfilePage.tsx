@@ -49,6 +49,7 @@ function Clock({ parts }: { parts: number[] }) {
 }
 
 function ProfileLake({ page, mine }: { page: Profile; mine: boolean }) {
+  const { owner } = useShell();
   const [now, setNow] = useState(Date.now);
   const [preview, setPreview] = useState(false);
   const water = useRef<HTMLDivElement>(null);
@@ -149,17 +150,21 @@ function ProfileLake({ page, mine }: { page: Profile; mine: boolean }) {
             Open my inbox
           </Link>
         ) : !host ? (
-          <Link to={`${handle}/write`} className={shell.cta}>
-            <Send size={19} />
-            Send a card
-          </Link>
-        ) : null}
-        {host && !open && (
+          <div className={shell.heroActions}>
+            <Link to={`${handle}/write`} className={shell.cta}>
+              <Send size={19} />
+              Send a card
+            </Link>
+            <Link to={owner ? pagePath(owner.username) : "/register"} className={shell.preview}>
+              {owner ? "My page" : "Make my own page"}
+            </Link>
+          </div>
+        ) : host && !open ? (
           <button className={shell.cta} onClick={share}>
             <Share2 size={19} />
             Invite friends
           </button>
-        )}
+        ) : null}
       </div>
       <div className={css.footer}>
         {host && !open && (
